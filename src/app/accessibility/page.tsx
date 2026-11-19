@@ -55,11 +55,10 @@ export default function AccessibilityPage() {
 
       <SectionReveal className="section-pad">
         <article className="mx-auto max-w-4xl space-y-9 text-parchment/78">
+          <h2 className="display text-4xl text-parchment md:text-5xl">Know Before You Go</h2>
+
           <section className="border border-parchment/15 bg-parchment/[0.045] p-7">
-            <p className="text-[0.75rem] uppercase tracking-[0.22em] text-navy">
-              Know Before You Go
-            </p>
-            <h2 className="mt-2 display text-3xl text-parchment">Accessibility at UCCAC</h2>
+            <h2 className="display text-3xl text-parchment">Accessibility at UCCAC</h2>
             <p className="mt-4 text-sm leading-relaxed md:text-base">
               We believe creativity is for everyone. We are dedicated to removing barriers and
               expanding access to the arts, ensuring that our entire community feels welcome.
