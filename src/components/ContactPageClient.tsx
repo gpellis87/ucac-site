@@ -96,8 +96,8 @@ export default function ContactPageClient() {
               Artspace will be closed to the public on the following dates:
             </p>
             <ul className="mt-3 space-y-1 text-sm text-parchment/80">
-              <li>November 25 – November 28</li>
-              <li>December 19 – January 2</li>
+              <li>November 21 – November 28</li>
+              <li>December 19 – January 1</li>
             </ul>
           </div>
 
