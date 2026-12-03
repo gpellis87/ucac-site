@@ -242,6 +242,20 @@ export default function HomePage({
           so no indicator is needed there. */}
       <MobileScrollHint />
 
+      {/* ── Holiday gift vouchers banner (seasonal, Dec 2026 — remove after the holidays) ── */}
+      <section className="bg-white section-pad pt-8 pb-0">
+        <div className="mx-auto max-w-5xl">
+          <Image
+            src="/holiday-gift-vouchers.png"
+            alt="Looking for the perfect gift this giving season? Give the gift of art! Union County Community Arts Council will be selling gift vouchers starting Dec. 1st!"
+            width={2000}
+            height={839}
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="h-auto w-full"
+          />
+        </div>
+      </section>
+
       {/* ── Classes ──────────────────────────────────────────────────── */}
       {workshops.length > 0 && (
         <SectionReveal id="classes" className="bg-white section-pad py-8">
