@@ -16,7 +16,7 @@ const MEMBERSHIP_URL =
   "https://www.zeffy.com/en-US/ticketing/union-county-community-arts-council-memberships";
 
 const VOLUNTEER_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSei5VfePK-_Exik5C2eDHkVPglMEikav8JpRU6aRy4cxcoReg/viewform?pli=1";
+  "https://docs.google.com/forms/d/e/1FAIpQLSesrCCgwOAhH-WP9UWX4IhKyJ8qgS--xQaxWCIhYgZCYogZgw/viewform?usp=dialog";
 
 const benefits = [
   "Special early bird and member pricing on special events",
@@ -302,18 +302,6 @@ export default function SupportPage() {
                 Volunteers help make UCCAC programs stronger and more welcoming. Whether you love
                 events, education, behind-the-scenes support, or creative work, we would love to hear
                 where you can help.
-              </p>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-parchment/60">
-                Looking for a specific upcoming shift instead of a general interest form?{" "}
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSesrCCgwOAhH-WP9UWX4IhKyJ8qgS--xQaxWCIhYgZCYogZgw/viewform?usp=dialog"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-navy underline underline-offset-4 transition hover:text-parchment"
-                >
-                  See our current volunteer opportunities
-                </a>
-                .
               </p>
               <div className="mt-8 grid gap-3 md:grid-cols-2">
                 {volunteerAreas.map((area) => (
