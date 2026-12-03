@@ -305,9 +305,14 @@ export default function SupportPage() {
               </p>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-parchment/60">
                 Looking for a specific upcoming shift instead of a general interest form?{" "}
-                <Link href="/volunteer" className="text-navy underline underline-offset-4 transition hover:text-parchment">
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSesrCCgwOAhH-WP9UWX4IhKyJ8qgS--xQaxWCIhYgZCYogZgw/viewform?usp=dialog"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-navy underline underline-offset-4 transition hover:text-parchment"
+                >
                   See our current volunteer opportunities
-                </Link>
+                </a>
                 .
               </p>
               <div className="mt-8 grid gap-3 md:grid-cols-2">
