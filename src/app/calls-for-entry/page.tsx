@@ -96,8 +96,8 @@ function CallCard({ call, closed }: { call: CallForEntry; closed?: boolean }) {
         <p className="mt-4 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/60">
           {closed ? "Deadline was" : "Deadline"}: {formatCallDate(call.deadline)}
         </p>
-        <span className="mt-4 inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.18em] text-parchment/80 transition group-hover:text-parchment">
-          View prospectus <ArrowRight size={13} />
+        <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-parchment transition group-hover:text-navy">
+          View prospectus <ArrowRight size={15} />
         </span>
       </div>
     </Link>

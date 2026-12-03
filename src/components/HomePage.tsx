@@ -204,33 +204,33 @@ export default function HomePage({
           </div>
         </div>
 
-        {/* Right: welcome panel — right-aligned to match the mockup */}
-        <div className="relative flex w-full flex-col items-end justify-center bg-white px-6 py-14 text-right sm:px-10 xl:w-1/2 xl:px-8">
-          <motion.h2
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="font-logo text-[clamp(3rem,6vw,6rem)] font-bold leading-[1.05] text-[#173F73]"
+        {/* Right: "When Art Takes Flight" call-for-entry banner (Dec 2026;
+            replaced the grand-opening "Welcome to the Community" panel, see
+            git history; revert once the call closes Jan 15 2027). On mobile
+            the banner shows uncropped at its native 8:3; on xl it covers the
+            half-panel, which only trims the plain painted side edges, never
+            the centered text. */}
+        <Link
+          href="/calls-for-entry/when-art-takes-flight"
+          aria-label="Call for Art: When Art Takes Flight. Deadline extended to January 15, 2027. View the prospectus."
+          className="group relative block aspect-[8/3] w-full overflow-hidden bg-[#3b4a63] xl:aspect-auto xl:w-1/2"
+        >
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.9 }}
+            className="absolute inset-0"
           >
-            Welcome<br />to the<br />Community
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.46, duration: 0.7 }}
-            className="font-logo mt-6 text-[clamp(1.85rem,3.4vw,2.75rem)] italic text-[#E86A2A]"
-          >
-            Celebrating Creativity
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="font-logo mt-6 max-w-full text-[clamp(1.3rem,1.6vw,2rem)] text-[#1a1a1a] md:whitespace-nowrap"
-          >
-            Our doors open <strong>November&nbsp;7th</strong> and you are invited!
-          </motion.p>
-        </div>
+            <Image
+              src="/when-art-takes-flight-header.png"
+              alt="Call for Art: When Art Takes Flight. Deadline extended to 01/15/2027. Juried exhibition, cash awards, must be 16+ to enter."
+              fill
+              priority
+              sizes="(max-width: 1279px) 100vw, 50vw"
+              className="object-cover object-center transition duration-700 group-hover:scale-[1.02]"
+            />
+          </motion.div>
+        </Link>
         {/* ─── END TEMPORARY GRAND-OPENING HERO ─────────────────────────── */}
 
       </section>
@@ -307,7 +307,7 @@ export default function HomePage({
                       )}
                       <Link
                         href={ann.readMoreUrl || `/announcements#${ann.slug}`}
-                        className="text-[0.75rem] text-parchment/60 transition hover:text-parchment/65"
+                        className="text-sm font-semibold text-parchment/80 transition hover:text-parchment"
                       >
                         Read more →
                       </Link>
