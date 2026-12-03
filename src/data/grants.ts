@@ -26,6 +26,7 @@ export const grants: Grant[] = [
     imageUrl: "https://cdn.sanity.io/images/tqrjw75a/production/feaecd44355143bda76e251d4d1c4f54cac4ec2b-1200x526.jpg",
     applyUrl: "https://docs.google.com/forms/d/1gmG39hlQYwir4iVeTtIn9rSmO5TwtcdOF8sRPC_Kxis/viewform",
     guidelinesUrl: "https://docs.google.com/document/d/1SDju1GufPfE_5PSoWn73tw-DVRJZpvmLT0qgM3598sc/edit?tab=t.0",
+    closedNotice: "Applications for this grant are closed. The deadline to apply was October 15. The next grant cycle opens fall 2027.",
     active: true,
   },
   {
@@ -40,7 +41,7 @@ export const grants: Grant[] = [
       "For her legacy to be remembered for generations to come, we are proud to honor Barbara Faulk by offering the Barbara Faulk Educators Grant — so that her energy and love of life will continue always.",
     ],
     imageUrl: "https://cdn.sanity.io/images/tqrjw75a/production/6bc6ef9b01da964867a7afc992a66e509311d565-1200x526.png",
-    closedNotice: "Applications for this grant closed. The deadline to apply was September 30.",
+    closedNotice: "Applications for this grant are closed. The deadline to apply was September 30. The next grant cycle opens August 2027.",
     zeffyUrl: "https://www.zeffy.com/en-US/donation-form/barbara-faulk-educators-grant",
     active: true,
   },

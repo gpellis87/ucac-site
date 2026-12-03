@@ -65,7 +65,7 @@ function GrantEntry({ grant }: { grant: Grant }) {
           )}
 
           <div className={`${grant.guidelinesUrl ? "mt-4" : "mt-8"} flex flex-wrap items-center gap-3`}>
-            {grant.applyUrl && (
+            {grant.applyUrl && !grant.closedNotice && (
               <a
                 href={grant.applyUrl}
                 target="_blank"
