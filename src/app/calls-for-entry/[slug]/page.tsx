@@ -147,6 +147,31 @@ export default async function CallForEntryPage({ params }: Props) {
                   <Paragraphs text={call.intro} className="max-w-2xl text-base leading-relaxed text-parchment/75" />
                 </section>
               )}
+              {call.juror && (
+                <section>
+                  <h2 className="mb-5 text-[0.75rem] uppercase tracking-[0.22em] text-navy">Juror</h2>
+                  <div className="flex max-w-2xl flex-col gap-6 sm:flex-row sm:items-start">
+                    {call.juror.photo && (
+                      <div className="relative aspect-square w-40 shrink-0 overflow-hidden border border-parchment/15 sm:w-44">
+                        <Image
+                          src={sanityImg(call.juror.photo, { w: 400, h: 400, fit: "crop", hotspot: call.juror.hotspot })}
+                          alt={call.juror.name}
+                          fill
+                          sizes="176px"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <p className="editorial-title text-2xl leading-tight text-parchment">{call.juror.name}</p>
+                      {call.juror.role && <p className="mt-1 text-sm text-parchment/60">{call.juror.role}</p>}
+                    </div>
+                  </div>
+                  {call.juror.bio && (
+                    <Paragraphs text={call.juror.bio} className="mt-6 max-w-2xl text-base leading-relaxed text-parchment/75" />
+                  )}
+                </section>
+              )}
               {call.sections.map((s) => (
                 <section key={s.heading}>
                   <h2 className="mb-3 text-[0.75rem] uppercase tracking-[0.22em] text-navy">{s.heading}</h2>

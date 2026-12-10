@@ -1,4 +1,5 @@
 import { getClient } from "./client";
+import type { Hotspot } from "./image";
 import type { Exhibit } from "@/data/exhibits";
 import type { Artist } from "@/data/artists";
 import type { Workshop } from "@/data/workshops";
@@ -247,6 +248,7 @@ export type CallForEntry = {
   keyDates: { label: string; value: string }[];
   awards: { name: string; amount: string | null }[];
   sections: { heading: string; body: string | null; bullets: string[] }[];
+  juror: { name: string; role: string | null; photo: string | null; hotspot: Hotspot; bio: string | null } | null;
   contactName: string | null;
   contactEmail: string | null;
 };
@@ -258,6 +260,7 @@ const CALL_FIELDS = `
   "keyDates": coalesce(keyDates, []),
   "awards": coalesce(awards, []),
   "sections": coalesce(sections[]{ heading, body, "bullets": coalesce(bullets, []) }, []),
+  "juror": select(defined(juror.name) => juror{ name, role, "photo": photo.asset->url, "hotspot": photo.hotspot, bio }, null),
   contactName, contactEmail
 `;
 
