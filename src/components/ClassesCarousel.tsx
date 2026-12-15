@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import ClassImage from "@/components/ClassImage";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { registrationStatusLabel } from "@/data/workshops";
 import type { Workshop } from "@/data/workshops";
-import { sanityImg } from "@/sanity/image";
 import { priceLabel } from "@/lib/workshop-utils";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -19,15 +18,9 @@ function CompactClassCard({ workshop }: { workshop: Workshop }) {
       href={`/classes/${workshop.slug}`}
       className="group block overflow-hidden border border-parchment/20 bg-parchment/[0.045] transition duration-300 hover:-translate-y-1 hover:border-navy/70"
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-video overflow-hidden bg-charcoal/10">
         {workshop.imageUrl ? (
-          <Image
-            src={sanityImg(workshop.imageUrl, { w: 480, h: 360, fit: "crop", hotspot: workshop.imageHotspot })}
-            alt=""
-            fill
-            className="object-cover transition duration-700 group-hover:scale-105"
-            sizes="240px"
-          />
+          <ClassImage url={workshop.imageUrl} width={480} sizes="240px" hoverZoom />
         ) : (
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(12,44,92,0.25),transparent_60%),linear-gradient(135deg,#1a1612,#2b241d)]" />
         )}

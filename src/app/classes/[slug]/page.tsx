@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ClassImage from "@/components/ClassImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, MapPin, ShieldCheck, User } from "lucide-react";
 import { registrationStatusLabel, sessionTypeLabel } from "@/data/workshops";
 import { getWorkshopBySlug, getWorkshopSlugs } from "@/sanity/queries";
-import { sanityImg } from "@/sanity/image";
 import { isRegistrationDisabled, priceLabel, registrationStatusStyle } from "@/lib/workshop-utils";
 
 export const revalidate = 60;
@@ -73,25 +72,8 @@ export default async function WorkshopDetailPage({ params }: Props) {
       {workshop.imageUrl && (
         <div className="section-pad mt-8 md:mt-10">
           <div className="mx-auto max-w-[1500px]">
-            {/* Never crop the flyer: show it whole (object-contain) over a blurred
-                copy of itself so non-16:9 images still fill the hero box. */}
             <div className="relative aspect-video w-full overflow-hidden bg-charcoal/10">
-              <Image
-                src={sanityImg(workshop.imageUrl, { w: 400, fit: "max" })}
-                alt=""
-                fill
-                aria-hidden
-                sizes="100vw"
-                className="scale-125 object-cover blur-2xl"
-              />
-              <Image
-                src={sanityImg(workshop.imageUrl, { w: 1600, h: 900, fit: "max" })}
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="object-contain"
-              />
+              <ClassImage url={workshop.imageUrl} width={1600} sizes="100vw" priority />
             </div>
           </div>
         </div>
