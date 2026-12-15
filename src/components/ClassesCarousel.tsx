@@ -20,7 +20,7 @@ function CompactClassCard({ workshop }: { workshop: Workshop }) {
     >
       <div className="relative aspect-video overflow-hidden bg-charcoal/10">
         {workshop.imageUrl ? (
-          <ClassImage url={workshop.imageUrl} width={480} sizes="240px" hoverZoom />
+          <ClassImage url={workshop.imageUrl} width={480} sizes="240px" hoverZoom compact full={workshop.registrationStatus === "sold-out"} />
         ) : (
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(12,44,92,0.25),transparent_60%),linear-gradient(135deg,#1a1612,#2b241d)]" />
         )}

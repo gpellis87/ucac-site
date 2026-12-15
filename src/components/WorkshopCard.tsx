@@ -13,7 +13,7 @@ export default function WorkshopCard({ workshop }: { workshop: Workshop }) {
           {workshop.imageUrl ? (
             // Decorative — the workshop title is already announced via the heading
             // below, within the same link, so a repeated alt would double-announce it.
-            <ClassImage url={workshop.imageUrl} width={800} sizes="(max-width: 768px) 100vw, 33vw" hoverZoom />
+            <ClassImage url={workshop.imageUrl} width={800} sizes="(max-width: 768px) 100vw, 33vw" hoverZoom full={workshop.registrationStatus === "sold-out"} />
           ) : (
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(12,44,92,0.25),transparent_60%),linear-gradient(135deg,#1a1612,#2b241d)]" />
           )}

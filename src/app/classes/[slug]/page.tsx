@@ -73,7 +73,7 @@ export default async function WorkshopDetailPage({ params }: Props) {
         <div className="section-pad mt-8 md:mt-10">
           <div className="mx-auto max-w-[1500px]">
             <div className="relative aspect-video w-full overflow-hidden bg-charcoal/10">
-              <ClassImage url={workshop.imageUrl} width={1600} sizes="100vw" priority />
+              <ClassImage url={workshop.imageUrl} width={1600} sizes="100vw" priority full={workshop.registrationStatus === "sold-out"} />
             </div>
           </div>
         </div>
