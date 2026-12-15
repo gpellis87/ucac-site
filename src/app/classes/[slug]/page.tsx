@@ -73,14 +73,24 @@ export default async function WorkshopDetailPage({ params }: Props) {
       {workshop.imageUrl && (
         <div className="section-pad mt-8 md:mt-10">
           <div className="mx-auto max-w-[1500px]">
-            <div className="relative aspect-video w-full overflow-hidden">
+            {/* Never crop the flyer: show it whole (object-contain) over a blurred
+                copy of itself so non-16:9 images still fill the hero box. */}
+            <div className="relative aspect-video w-full overflow-hidden bg-charcoal/10">
               <Image
-                src={sanityImg(workshop.imageUrl, { w: 1600, h: 900, fit: "crop", hotspot: workshop.imageHotspot })}
+                src={sanityImg(workshop.imageUrl, { w: 400, fit: "max" })}
+                alt=""
+                fill
+                aria-hidden
+                sizes="100vw"
+                className="scale-125 object-cover blur-2xl"
+              />
+              <Image
+                src={sanityImg(workshop.imageUrl, { w: 1600, h: 900, fit: "max" })}
                 alt=""
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </div>
