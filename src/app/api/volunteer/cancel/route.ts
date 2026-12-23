@@ -19,7 +19,6 @@ export async function GET(request: Request) {
 
   if (!token) {
     destination.searchParams.set("status", "error");
-    destination.searchParams.set("message", "Missing cancellation link.");
     return NextResponse.redirect(destination);
   }
 
@@ -29,7 +28,6 @@ export async function GET(request: Request) {
     destination.searchParams.set("status", "success");
   } else {
     destination.searchParams.set("status", "error");
-    destination.searchParams.set("message", result.error);
   }
 
   return NextResponse.redirect(destination);

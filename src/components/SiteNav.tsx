@@ -115,8 +115,9 @@ export default function SiteNav() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
                 className={`link-underline text-sm uppercase tracking-[0.14em] ${
-                  isActive(link.href) ? "text-navy" : "text-parchment/95"
+                  isActive(link.href) ? "text-navy underline underline-offset-8" : "text-parchment/95"
                 }`}
               >
                 {link.label}
@@ -169,7 +170,8 @@ export default function SiteNav() {
                   >
                     <Link
                       href={link.href}
-                      className={`display text-4xl ${isActive(link.href) ? "text-navy" : "text-parchment"}`}
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                      className={`display text-4xl ${isActive(link.href) ? "text-navy underline underline-offset-8" : "text-parchment"}`}
                       onClick={() => setOpen(false)}
                     >
                       {link.label}

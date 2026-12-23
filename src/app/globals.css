@@ -204,7 +204,7 @@ p {
 }
 
 .theme-input {
-  border: 1px solid rgb(var(--theme-border) / 0.22);
+  border: 1px solid rgb(var(--theme-border) / 0.8);
   background: rgb(var(--theme-surface-strong) / 0.84);
   color: rgb(var(--theme-text));
 }
@@ -217,7 +217,7 @@ select {
 
 input::placeholder,
 textarea::placeholder {
-  color: rgb(var(--theme-text) / 0.38);
+  color: rgb(var(--theme-text) / 0.68);
 }
 
 input:focus-visible,

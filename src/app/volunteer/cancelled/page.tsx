@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function VolunteerCancelledPage({
   searchParams,
 }: {
-  searchParams: { status?: string; message?: string };
+  searchParams: { status?: string };
 }) {
   const success = searchParams.status !== "error";
 
@@ -32,7 +32,7 @@ export default function VolunteerCancelledPage({
             <p className="text-sm leading-relaxed text-parchment/75">
               {success
                 ? "Your spot has been freed up for someone else. Thank you for letting us know."
-                : searchParams.message || "We couldn't process that cancellation link."}
+                : "We couldn't process that cancellation link. Please call (704) 283-2784 or email info@unionarts.org."}
             </p>
             <Link
               href="/volunteer"

@@ -53,8 +53,8 @@ export default function SiteFooter() {
               <p>300 N Hayne St, Monroe, NC 28112</p>
               <p>PO Box 576, Monroe, NC 28111</p>
             </div>
-            <p>(704) 283-2784</p>
-            <p>info@unionarts.org</p>
+            <p><a href="tel:+17042832784" className="underline underline-offset-2">(704) 283-2784</a></p>
+            <p><a href="mailto:info@unionarts.org" className="underline underline-offset-2">info@unionarts.org</a></p>
             <p>Tue–Thu, Sat: 10:00 AM – 4:00 PM</p>
             <p>Fri: 10:00 AM – 6:00 PM</p>
             <p>Sun–Mon: Closed</p>

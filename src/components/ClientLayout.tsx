@@ -1,10 +1,13 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   return (
+    // Honors the OS "reduce motion" setting for every Framer Motion animation.
+    <MotionConfig reducedMotion="user">
     <div className="page-shell min-h-screen bg-[color:var(--bg)] text-parchment">
       <a
         href="#main-content"
@@ -16,5 +19,6 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <main id="main-content" className="pt-20">{children}</main>
       <SiteFooter />
     </div>
+    </MotionConfig>
   );
 }

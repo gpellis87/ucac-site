@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { sanityImg } from "@/sanity/image";
 
@@ -89,13 +90,13 @@ export default function WorkGallery({ images, artistName }: Props) {
         ))}
       </div>
 
-      {activeIndex !== null && (
+      {activeIndex !== null && createPortal(
         <div
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={`${artistName} — work ${activeIndex + 1} of ${images.length}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90"
           onClick={close}
         >
           <button
@@ -108,7 +109,7 @@ export default function WorkGallery({ images, artistName }: Props) {
           </button>
 
           {images.length > 1 && (
-            <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[0.75rem] uppercase tracking-[0.22em] text-white/40">
+            <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[0.75rem] uppercase tracking-[0.22em] text-white/70">
               {activeIndex + 1} / {images.length}
             </p>
           )}
@@ -139,7 +140,8 @@ export default function WorkGallery({ images, artistName }: Props) {
             className="max-h-[90vh] max-w-[90vw] object-contain"
             onClick={(e) => e.stopPropagation()}
           />
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

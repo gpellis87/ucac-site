@@ -98,7 +98,7 @@ export default async function ArtistPage({ params }: Props) {
                     href={artist.website}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 border border-parchment/25 px-4 py-2 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/70 transition hover:border-navy hover:text-parchment"
+                    className="inline-flex max-w-full items-center gap-2 break-all border border-parchment/25 px-4 py-2 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/70 transition hover:border-navy hover:text-parchment"
                   >
                     <Globe size={12} className="text-navy" />
                     Website
@@ -109,7 +109,7 @@ export default async function ArtistPage({ params }: Props) {
                     href={`https://instagram.com/${artist.instagram}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 border border-parchment/25 px-4 py-2 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/70 transition hover:border-navy hover:text-parchment"
+                    className="inline-flex max-w-full items-center gap-2 break-all border border-parchment/25 px-4 py-2 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/70 transition hover:border-navy hover:text-parchment"
                   >
                     <Instagram size={12} className="text-navy" />
                     @{artist.instagram}
@@ -120,7 +120,7 @@ export default async function ArtistPage({ params }: Props) {
                     href={`https://facebook.com/${artist.facebook}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 border border-parchment/25 px-4 py-2 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/70 transition hover:border-navy hover:text-parchment"
+                    className="inline-flex max-w-full items-center gap-2 break-all border border-parchment/25 px-4 py-2 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/70 transition hover:border-navy hover:text-parchment"
                   >
                     <Facebook size={12} className="text-navy" />
                     @{artist.facebook}
@@ -129,7 +129,7 @@ export default async function ArtistPage({ params }: Props) {
                 {artist.email && (
                   <a
                     href={`mailto:${artist.email}`}
-                    className="inline-flex items-center gap-2 border border-parchment/25 px-4 py-2 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/70 transition hover:border-navy hover:text-parchment"
+                    className="inline-flex max-w-full items-center gap-2 break-all border border-parchment/25 px-4 py-2 text-[0.75rem] uppercase tracking-[0.16em] text-parchment/70 transition hover:border-navy hover:text-parchment"
                   >
                     <Mail size={12} className="text-navy" />
                     Contact

@@ -9,11 +9,11 @@ export function toEmbedUrl(url: string): string | null {
     // YouTube: youtube.com/watch?v=ID or youtu.be/ID
     if (u.hostname === "www.youtube.com" || u.hostname === "youtube.com") {
       const v = u.searchParams.get("v");
-      if (v) return `https://www.youtube.com/embed/${v}`;
+      if (v) return `https://www.youtube-nocookie.com/embed/${v}`;
     }
     if (u.hostname === "youtu.be") {
       const id = u.pathname.slice(1).split("?")[0];
-      if (id) return `https://www.youtube.com/embed/${id}`;
+      if (id) return `https://www.youtube-nocookie.com/embed/${id}`;
     }
 
     // Google Drive: drive.google.com/file/d/FILE_ID/… → preview

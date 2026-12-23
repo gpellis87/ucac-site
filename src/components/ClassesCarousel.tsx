@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ClassImage from "@/components/ClassImage";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { registrationStatusLabel } from "@/data/workshops";
 import type { Workshop } from "@/data/workshops";
 import { priceLabel } from "@/lib/workshop-utils";
@@ -44,6 +44,7 @@ function CompactClassCard({ workshop }: { workshop: Workshop }) {
 export default function ClassesCarousel({ workshops }: { workshops: Workshop[] }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const reduceMotion = useReducedMotion();
   const shown = workshops.slice(0, MAX_SHOWN);
 
@@ -56,7 +57,7 @@ export default function ClassesCarousel({ workshops }: { workshops: Workshop[] }
   };
 
   useEffect(() => {
-    if (reduceMotion || paused || shown.length < 3) return;
+    if (reduceMotion || stopped || paused || shown.length < 3) return;
     const id = setInterval(() => {
       const el = scrollerRef.current;
       if (!el) return;
@@ -68,15 +69,25 @@ export default function ClassesCarousel({ workshops }: { workshops: Workshop[] }
       }
     }, AUTO_SCROLL_MS);
     return () => clearInterval(id);
-  }, [reduceMotion, paused, shown.length]);
+  }, [reduceMotion, stopped, paused, shown.length]);
 
   if (shown.length === 0) return null;
 
   return (
     <div className="mx-auto max-w-[1500px]">
       <div className="mb-4 flex items-center justify-between gap-4">
-        <p className="text-[0.75rem] uppercase tracking-[0.2em] text-parchment/60">Upcoming Classes</p>
+        <h2 className="text-[0.75rem] uppercase tracking-[0.2em] text-parchment/60">Upcoming Classes</h2>
         <div className="flex shrink-0 items-center gap-3">
+          {!reduceMotion && shown.length >= 3 && (
+            <button
+              type="button"
+              aria-label={stopped ? "Start auto-scrolling classes" : "Pause auto-scrolling classes"}
+              onClick={() => setStopped((s) => !s)}
+              className="ghost-btn p-2"
+            >
+              {stopped ? <Play size={15} /> : <Pause size={15} />}
+            </button>
+          )}
           <div className="hidden items-center gap-2 sm:flex">
             <button
               type="button"
@@ -109,6 +120,8 @@ export default function ClassesCarousel({ workshops }: { workshops: Workshop[] }
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onTouchStart={() => setPaused(true)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
         className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {shown.map((workshop) => (

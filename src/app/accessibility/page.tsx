@@ -19,14 +19,16 @@ const spaceFeatures = [
 const measures = [
   "Full keyboard navigation, including a “skip to main content” link and a visible focus indicator on every interactive element.",
   "Proper heading structure and landmark regions, so screen reader users can navigate the page by section rather than reading it top to bottom.",
-  "Descriptive alternative text on meaningful images; purely decorative images are marked so screen readers skip them instead of announcing redundant text.",
+  "Text alternatives on meaningful images; purely decorative images are marked so screen readers skip them instead of announcing redundant text.",
   "Text and background color combinations that meet WCAG's minimum contrast requirements.",
   "Forms with labels properly associated to their fields, and error messages that are announced to assistive technology, not just shown visually.",
-  "Support for your browser or operating system's text-resizing, reduced-motion, and high-contrast settings.",
-  "A transcript-request option on video content that isn't yet captioned.",
+  "Support for your browser or operating system's text-resizing and reduced-motion settings.",
+  "A pause control on automatically scrolling content.",
 ];
 
 const limitations = [
+  "Some videos on this site do not yet have captions, transcripts, or audio description. Contact us and we will provide the information another way.",
+  "Artwork images are identified by title or artist, but most do not yet have a description of what the artwork looks like. We are happy to describe any work on request.",
   "Some content is embedded from or powered by third-party services — Google Maps, event registration and donation forms hosted by Zeffy, a Google Form for general volunteer interest, and a Google Sheets-backed sign-up system for scheduled volunteer shifts — which we don't control and which may not fully meet the same standard.",
   "Some flyers and event materials are provided as PDFs. If you have trouble accessing one, contact us and we'll provide the information in another format.",
   "Exhibitions, events, classes, artist profiles, and other content are added and updated regularly by our staff. We aim for every new page to meet the same standard, and we welcome reports if something falls short.",
@@ -48,7 +50,7 @@ export default function AccessibilityPage() {
             everyone, including people who use assistive technology such as screen readers,
             screen magnification, voice recognition software, or keyboard-only navigation.
           </p>
-          <p className="mt-3 text-sm text-parchment/60">Last updated October 29, 2026</p>
+          <p className="mt-3 text-sm text-parchment/60">Last updated December 23, 2026</p>
           <div className="mt-8 h-px w-full bg-gradient-to-r from-navy/60 via-navy/20 to-transparent" />
         </div>
       </SectionReveal>
@@ -113,12 +115,11 @@ export default function AccessibilityPage() {
             <div className="mt-4 space-y-3 text-sm leading-relaxed md:text-base">
               <p>
                 We test this site using axe-core, the accessibility engine behind tools like axe
-                DevTools and Google Lighthouse, run against every page and page template on the
-                site rather than a sample. We supplement that with manual review: navigating the
+                DevTools and Google Lighthouse, run against every page template on the site. We supplement that with manual review: navigating the
                 site by keyboard only, checking focus order and visible focus states, and
                 verifying screen-reader-relevant markup — headings, labels, roles, and live
-                regions — by hand. We also test the site under enlarged text, high-contrast,
-                and reduced-motion conditions.
+                regions — by hand. We also test the site under narrow-screen (320px) and
+                reduced-motion conditions.
               </p>
               <p>
                 This testing is conducted internally as part of our website development process,

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { submitVolunteerSignup } from "@/lib/volunteer-api";
 
-const EMAIL_RE = /^\S+@\S+\.\S+$/;
+// Must not start with a character Google Sheets reads as a formula.
+const EMAIL_RE = /^[^=+\-@\s]\S*@\S+\.\S+$/;
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -14,7 +15,10 @@ export async function POST(request: Request) {
   const opportunityId = Number(body.opportunityId);
   const opportunity = String(body.opportunity || "").trim();
   const date = String(body.date || "").trim();
-  const name = String(body.name || "").trim();
+  const name = String(body.name || "")
+    .replace(/^[\s=+\-@]+/, "")
+    .slice(0, 100)
+    .trim();
   const email = String(body.email || "").trim();
 
   // Validate server-side too -- the form does the same checks, but this

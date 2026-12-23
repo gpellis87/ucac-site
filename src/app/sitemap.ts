@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { events } from "@/data/events";
 import { getExhibitSlugs, getArtistSlugs, getCallForEntrySlugs } from "@/sanity/queries";
 
 const BASE_URL = "https://unionarts.org";
@@ -16,11 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/about`,              changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/exhibitions`,        changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE_URL}/calls-for-entry`,    changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${BASE_URL}/events`,             changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE_URL}/artists`,            changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/announcements`,      changeFrequency: "weekly",  priority: 0.7 },
-    { url: `${BASE_URL}/membership`,         changeFrequency: "yearly",  priority: 0.7 },
-    { url: `${BASE_URL}/donate`,             changeFrequency: "yearly",  priority: 0.7 },
     { url: `${BASE_URL}/support`,            changeFrequency: "yearly",  priority: 0.6 },
     { url: `${BASE_URL}/grants`,             changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/grants/logos`,       changeFrequency: "yearly",  priority: 0.3 },
@@ -48,11 +44,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const eventRoutes: MetadataRoute.Sitemap = events.map((event) => ({
-    url: `${BASE_URL}/events/${event.slug}`,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  return [...staticRoutes, ...exhibitRoutes, ...callRoutes, ...artistRoutes, ...eventRoutes];
+  return [...staticRoutes, ...exhibitRoutes, ...callRoutes, ...artistRoutes];
 }

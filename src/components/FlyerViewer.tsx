@@ -55,7 +55,7 @@ export default function FlyerViewer({ flyerPath, title }: { flyerPath: string; t
       >
         <Page
           pageNumber={1}
-          renderTextLayer={false}
+          renderTextLayer
           renderAnnotationLayer={false}
           className="w-full shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
           width={typeof window !== "undefined" ? Math.min(window.innerWidth - 80, 800) : 800}

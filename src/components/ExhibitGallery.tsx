@@ -134,9 +134,9 @@ export default function ExhibitGallery({ images, additionalVideoPaths, additiona
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 loading={i < 6 ? "eager" : "lazy"}
               />
-              {/* Always visible on mobile, hover reveal on md+ */}
+              {/* Always visible, so keyboard and touch users get the title too */}
               {(title || artist) && (
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 py-3 md:translate-y-full md:transition-transform md:duration-300 md:group-hover:translate-y-0">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 py-3">
                   {title && (
                     <p className="text-[0.75rem] font-medium leading-tight text-parchment">{title}</p>
                   )}

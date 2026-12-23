@@ -70,7 +70,7 @@ function MobileScrollHint() {
       >
         <motion.span
           animate={{ y: [0, 4, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 1.6, repeat: 2, ease: "easeInOut" }}
           className="flex"
         >
           <ChevronDown size={18} className="text-parchment" />

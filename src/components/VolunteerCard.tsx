@@ -111,6 +111,8 @@ export default function VolunteerCard({ opportunity }: { opportunity: VolunteerO
               <input
                 id={nameId}
                 name="name"
+                autoComplete="name"
+                maxLength={100}
                 placeholder="Name"
                 disabled={phase === "submitting"}
                 aria-invalid={Boolean(errors.name)}
@@ -131,6 +133,8 @@ export default function VolunteerCard({ opportunity }: { opportunity: VolunteerO
                 id={emailId}
                 name="email"
                 type="email"
+                autoComplete="email"
+                maxLength={254}
                 placeholder="Email"
                 disabled={phase === "submitting"}
                 aria-invalid={Boolean(errors.email)}
@@ -148,6 +152,10 @@ export default function VolunteerCard({ opportunity }: { opportunity: VolunteerO
                 {formError}
               </p>
             )}
+            <p className="text-xs leading-relaxed text-parchment/70">
+              We use your name and email only to manage volunteer shifts. See our{" "}
+              <a href="/privacy-policy" className="underline underline-offset-2">Privacy Policy</a>.
+            </p>
             <div className="flex gap-2">
               <button type="submit" disabled={phase === "submitting"} className="accent-btn flex-1 text-center">
                 {phase === "submitting" ? "Signing Up…" : "Confirm Sign-Up"}
