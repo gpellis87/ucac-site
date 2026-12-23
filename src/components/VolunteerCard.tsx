@@ -27,6 +27,8 @@ export default function VolunteerCard({ opportunity }: { opportunity: VolunteerO
     const nextErrors: Record<string, string> = {};
     if (!name) nextErrors.name = "Name is required.";
     if (!EMAIL_RE.test(email)) nextErrors.email = "Enter a valid email address.";
+    const consent = form.get("consent") === "on";
+    if (!consent) nextErrors.consent = "Please check the box to continue.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
@@ -43,6 +45,7 @@ export default function VolunteerCard({ opportunity }: { opportunity: VolunteerO
           date: opportunity.date,
           name,
           email,
+          consent,
         }),
       });
       const result = await res.json();
@@ -103,7 +106,7 @@ export default function VolunteerCard({ opportunity }: { opportunity: VolunteerO
             {volunteerStatusLabel.open}
           </button>
         ) : (
-          <form className="space-y-3" onSubmit={handleSubmit}>
+          <form className="space-y-3" onSubmit={handleSubmit} noValidate>
             <div>
               <label htmlFor={nameId} className="mb-1 block text-xs uppercase tracking-[0.1em] text-parchment/70">
                 Name
@@ -152,10 +155,32 @@ export default function VolunteerCard({ opportunity }: { opportunity: VolunteerO
                 {formError}
               </p>
             )}
-            <p className="text-xs leading-relaxed text-parchment/70">
-              We use your name and email only to manage volunteer shifts. See our{" "}
-              <a href="/privacy-policy" className="underline underline-offset-2">Privacy Policy</a>.
-            </p>
+            <div>
+              <label className="flex items-start gap-2 text-xs leading-relaxed text-parchment/80">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  required
+                  disabled={phase === "submitting"}
+                  aria-invalid={Boolean(errors.consent)}
+                  aria-describedby={errors.consent ? `${emailId}-consent-error` : undefined}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-navy"
+                />
+                <span>
+                  I agree that UCCAC may use my name and email to sign me up, send me a confirmation,
+                  and contact me about this shift.
+                </span>
+              </label>
+              {errors.consent && (
+                <p id={`${emailId}-consent-error`} role="alert" className="mt-1 text-xs text-navy">
+                  {errors.consent}
+                </p>
+              )}
+              <p className="mt-1 text-xs text-parchment/70">
+                Read our <a href="/privacy-policy" className="underline underline-offset-2">Privacy Policy</a> and{" "}
+                <a href="/terms" className="underline underline-offset-2">Terms of Service</a>.
+              </p>
+            </div>
             <div className="flex gap-2">
               <button type="submit" disabled={phase === "submitting"} className="accent-btn flex-1 text-center">
                 {phase === "submitting" ? "Signing Up…" : "Confirm Sign-Up"}

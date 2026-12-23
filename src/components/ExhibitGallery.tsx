@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import VideoEmbed from "@/components/VideoEmbed";
 import { toEmbedUrl } from "@/lib/videoEmbed";
 
 const PAGE_SIZE = 12;
@@ -60,13 +61,7 @@ function EmbedVideo({ url, label }: { url: string; label: string }) {
   }
   return (
     <div className="relative w-full overflow-hidden bg-black" style={{ paddingTop: "56.25%" }}>
-      <iframe
-        src={embedSrc}
-        title={label}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        className="absolute inset-0 h-full w-full border-0"
-      />
+      <VideoEmbed src={embedSrc} title={label} />
     </div>
   );
 }
@@ -136,12 +131,12 @@ export default function ExhibitGallery({ images, additionalVideoPaths, additiona
               />
               {/* Always visible, so keyboard and touch users get the title too */}
               {(title || artist) && (
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 py-3">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent px-4 py-3">
                   {title && (
-                    <p className="text-[0.75rem] font-medium leading-tight text-parchment">{title}</p>
+                    <p className="text-[0.75rem] font-medium leading-tight text-white">{title}</p>
                   )}
                   {artist && (
-                    <p className="mt-0.5 text-[0.75rem] tracking-[0.1em] text-parchment/60">{artist}</p>
+                    <p className="mt-0.5 text-[0.75rem] tracking-[0.1em] text-white/85">{artist}</p>
                   )}
                 </div>
               )}

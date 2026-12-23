@@ -32,12 +32,14 @@ export default function SiteNav() {
   }, [pathname]);
 
   // Move focus into the drawer on open, and back to the toggle on close.
+  const wasOpen = useRef(false);
   useEffect(() => {
     if (open) {
       closeButtonRef.current?.focus();
-    } else {
+    } else if (wasOpen.current) {
       menuButtonRef.current?.focus();
     }
+    wasOpen.current = open;
   }, [open]);
 
   // Trap focus inside the drawer while it's open, and close on Escape.

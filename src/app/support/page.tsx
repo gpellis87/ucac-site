@@ -332,6 +332,11 @@ export default function SupportPage() {
                   The form opens in Google Forms and covers events, administrative support, education,
                   fundraising, social media, creative services, grant research, and other opportunities.
                 </p>
+                <p className="mt-3 text-xs leading-relaxed text-parchment/70">
+                  We use what you enter to contact you about volunteering. Submitting the form means you
+                  agree to that use, as described in our{" "}
+                  <Link href="/privacy-policy" className="underline underline-offset-2">Privacy Policy</Link>.
+                </p>
               </div>
             </div>
           </div>

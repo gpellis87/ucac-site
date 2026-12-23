@@ -113,6 +113,14 @@ export default async function CallForEntryPage({ params }: Props) {
           </div>
 
           {!closed && call.actions.length > 0 && (
+            <p className="mt-6 max-w-2xl text-xs leading-relaxed text-parchment/70">
+              Entry forms and payments are handled by outside services. We use what you submit to
+              process, judge, and display your entry and to contact you about it. See our{" "}
+              <Link href="/privacy-policy" className="underline underline-offset-2">Privacy Policy</Link>.
+            </p>
+          )}
+
+          {!closed && call.actions.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-3">
               {call.actions.map((a, i) => (
                 <a
@@ -191,7 +199,7 @@ export default async function CallForEntryPage({ params }: Props) {
               ))}
             </div>
 
-            <aside className="space-y-8 self-start lg:sticky lg:top-28">
+            <aside className="space-y-8 self-start lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
               {call.keyDates.length > 0 && (
                 <div className="border border-parchment/15 bg-parchment/[0.04] p-6">
                   <h2 className="mb-4 text-[0.75rem] uppercase tracking-[0.22em] text-navy">Important Dates</h2>

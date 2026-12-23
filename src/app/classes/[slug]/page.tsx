@@ -115,7 +115,7 @@ export default async function WorkshopDetailPage({ params }: Props) {
             </div>
           </article>
 
-          <aside className="self-start lg:sticky lg:top-24">
+          <aside className="self-start lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
             <div className="theme-panel divide-y divide-parchment/10">
               <div className="p-5">
                 <p className="mb-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-navy">

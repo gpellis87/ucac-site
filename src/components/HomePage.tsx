@@ -212,7 +212,7 @@ export default function HomePage({
             the centered text. */}
         <Link
           href="/calls-for-entry/when-art-takes-flight"
-          aria-label="Call for Art: When Art Takes Flight. Deadline extended to January 15, 2027. View the prospectus."
+          aria-label="Call for Art: When Art Takes Flight (literal, metaphorical, spiritual, mechanical). Juried exhibition, cash awards, must be 16 or older. Deadline extended to January 15, 2027. View the prospectus."
           className="group relative block aspect-[8/3] w-full overflow-hidden bg-[#3b4a63] xl:aspect-auto xl:w-1/2"
         >
           <motion.div
@@ -223,7 +223,7 @@ export default function HomePage({
           >
             <Image
               src="/when-art-takes-flight-header.png"
-              alt="Call for Art: When Art Takes Flight. Deadline extended to 01/15/2027. Juried exhibition, cash awards, must be 16+ to enter."
+              alt="Call for Art: When Art Takes Flight (literal, metaphorical, spiritual, mechanical). Union County Community Arts Council. Deadline extended to 01/15/2027. Juried exhibition, cash awards, must be 16+ to enter."
               fill
               priority
               sizes="(max-width: 1279px) 100vw, 50vw"

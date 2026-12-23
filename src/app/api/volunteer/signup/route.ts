@@ -33,6 +33,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Enter a valid email address." }, { status: 200 });
   }
 
+  if (body.consent !== true) {
+    return NextResponse.json({ ok: false, error: "Please check the consent box to continue." }, { status: 200 });
+  }
+
   const result = await submitVolunteerSignup({ opportunityId, opportunity, date, name, email });
 
   // A user-actionable outcome (full, duplicate, missing config) still comes

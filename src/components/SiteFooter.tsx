@@ -43,6 +43,7 @@ export default function SiteFooter() {
             <Link href="/support" className="text-parchment/80 transition hover:text-parchment">Support</Link>
             <Link href="/contact" className="text-parchment/80 transition hover:text-parchment">Contact</Link>
             <Link href="/privacy-policy" className="text-parchment/80 transition hover:text-parchment">Privacy Policy</Link>
+            <Link href="/terms" className="text-parchment/80 transition hover:text-parchment">Terms of Service</Link>
             <Link href="/accessibility" className="text-parchment/80 transition hover:text-parchment">Accessibility</Link>
           </div>
         </div>

@@ -8,6 +8,7 @@ import { statusLabel } from "@/data/exhibits";
 import { getExhibitBySlug, getExhibitSlugs } from "@/sanity/queries";
 import { toEmbedUrl } from "@/lib/videoEmbed";
 import ExhibitGallery from "@/components/ExhibitGallery";
+import VideoEmbed from "@/components/VideoEmbed";
 
 const FlyerViewer = dynamic(() => import("@/components/FlyerViewer"), { ssr: false });
 
@@ -115,13 +116,7 @@ export default async function ExhibitPage({ params }: Props) {
               <SectionEyebrow>Exhibition Preview</SectionEyebrow>
               {mainEmbedSrc ? (
                 <div className="relative w-full overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.7)]" style={{ paddingTop: "56.25%" }}>
-                  <iframe
-                    src={mainEmbedSrc}
-                    title={`${exhibit.title} preview video`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="absolute inset-0 h-full w-full border-0"
-                  />
+                  <VideoEmbed src={mainEmbedSrc} title={`${exhibit.title} preview video`} />
                 </div>
               ) : exhibit.mainVideoUrl ? (
                 <a href={exhibit.mainVideoUrl} target="_blank" rel="noreferrer" className="text-navy underline text-sm">
@@ -212,7 +207,7 @@ export default async function ExhibitPage({ params }: Props) {
             )}
           </article>
 
-          <aside className="self-start lg:sticky lg:top-24">
+          <aside className="self-start lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
             <div className="theme-panel divide-y divide-parchment/10">
               <div className="p-5">
                 <p className="mb-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-navy">

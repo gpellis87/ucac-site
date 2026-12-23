@@ -40,7 +40,8 @@ const sections = [
   {
     title: "Cookies and Third-Party Content",
     body: [
-      "This website does not set its own tracking cookies. Some pages include content from other companies, including Google Maps, Google Drive and YouTube videos, and a PDF viewer library loaded from unpkg.com. Images and files are delivered by Sanity, our content management provider. These companies receive technical information such as your IP address when the content loads, and some may set cookies under their own privacy policies.",
+      "This website does not set its own cookies or use browser storage to track you, so it does not show a cookie banner. Embedded videos from Google Drive or YouTube load only when you press play, and Google may then set cookies.",
+      "Some pages include content from other companies, including Google Maps and a PDF viewer library loaded from unpkg.com. Images and files are delivered by Sanity, our content management provider. These companies receive technical information such as your IP address when the content loads, and may handle it under their own privacy policies.",
       "Links to Zeffy, Google Forms, Facebook, Instagram, and other websites take you to services with their own privacy policies.",
     ],
   },

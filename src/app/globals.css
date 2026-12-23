@@ -31,6 +31,8 @@ body {
   background: var(--bg);
   color: rgb(var(--theme-text));
   scroll-behavior: smooth;
+  /* keeps a focused element from landing under the fixed header */
+  scroll-padding-top: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,6 +93,14 @@ p {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 14%),
     radial-gradient(circle at 85% 12%, rgba(12,44,92,0.05), transparent 20%);
+}
+
+/* Links inside running text are underlined, so they are not told apart by
+   colour alone (WCAG 1.4.1). Button-style links are left as they are. */
+main p a:not([class*="btn"]):not([class*="bg-"]):not([class*="border"]),
+main li a:not([class*="btn"]):not([class*="bg-"]):not([class*="border"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .section-pad {

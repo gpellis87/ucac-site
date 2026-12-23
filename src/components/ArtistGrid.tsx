@@ -40,7 +40,7 @@ export default function ArtistGrid({ artists }: { artists: Artist[] }) {
           placeholder="Search artists…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full border border-parchment/20 bg-parchment/[0.05] pl-8 pr-8 py-2 text-sm text-parchment placeholder:text-parchment/60 focus:border-navy/60 focus:outline-none"
+          className="theme-input w-full py-2 pl-8 pr-8 text-sm"
         />
         {query && (
           <button
