@@ -120,7 +120,7 @@ export default function SponsorsStrip() {
         <LogoRow logos={govRow} tileClass="h-20 w-44" imgWidth={220} imgHeight={80} />
         <LogoRow logos={businessRow} tileClass="h-14 w-32" imgWidth={160} imgHeight={64} />
         <LogoRow logos={localRow} tileClass="h-14 w-32" imgWidth={160} imgHeight={64} />
-        <LogoRow logos={partnerRow} tileClass="h-28 w-28" imgWidth={112} imgHeight={112} />
+        <LogoRow logos={partnerRow} tileClass="h-16 w-16" imgWidth={64} imgHeight={64} />
 
         <div className="mx-auto max-w-2xl border-t border-parchment/15 pt-10">
           <p className="mb-6 text-center text-[0.75rem] uppercase tracking-[0.22em] text-parchment/60">
